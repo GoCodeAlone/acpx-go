@@ -1,0 +1,19 @@
+{
+  "schema": "acpx.flow-run-bundle.v1",
+  "runId": "branch",
+  "flowName": "go-compat-branch",
+  "startedAt": "2026-07-04T00:00:00.000Z",
+  "finishedAt": "2026-07-04T00:00:00.000Z",
+  "status": "completed",
+  "traceSchema": "acpx.flow-trace-event.v1",
+  "paths": {
+    "flow": "flow.json",
+    "trace": "trace.ndjson",
+    "runProjection": "projections/run.json",
+    "liveProjection": "projections/live.json",
+    "stepsProjection": "projections/steps.json",
+    "sessionsDir": "sessions",
+    "artifactsDir": "artifacts"
+  },
+  "sessions": []
+}

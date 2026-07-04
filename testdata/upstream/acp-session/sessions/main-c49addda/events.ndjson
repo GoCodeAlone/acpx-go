@@ -1,0 +1,3 @@
+{"seq":1,"at":"2026-07-04T00:00:00.000Z","direction":"outbound","message":{"jsonrpc":"2.0","id":2,"method":"session/prompt","params":{"sessionId":"a03cd23e-76bc-4df0-8a95-a61050750562","prompt":[{"type":"text","text":"echo {\"ok\":true,\"source\":\"acp\"}"}]}}}
+{"seq":2,"at":"2026-07-04T00:00:00.000Z","direction":"inbound","message":{"jsonrpc":"2.0","method":"session/update","params":{"sessionId":"a03cd23e-76bc-4df0-8a95-a61050750562","update":{"sessionUpdate":"agent_message_chunk","content":{"type":"text","text":"{\"ok\":true,\"source\":\"acp\"}"}}}}}
+{"seq":3,"at":"2026-07-04T00:00:00.000Z","direction":"inbound","message":{"jsonrpc":"2.0","id":2,"result":{"stopReason":"end_turn"}}}

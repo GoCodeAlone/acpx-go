@@ -1,0 +1,42 @@
+[
+  {
+    "attemptId": "classify#1",
+    "nodeId": "classify",
+    "nodeType": "compute",
+    "outcome": "ok",
+    "startedAt": "2026-07-04T00:00:00.000Z",
+    "finishedAt": "2026-07-04T00:00:00.000Z",
+    "promptText": null,
+    "rawText": null,
+    "output": {
+      "route": "left"
+    },
+    "session": null,
+    "agent": null,
+    "trace": {
+      "outputInline": {
+        "route": "left"
+      }
+    }
+  },
+  {
+    "attemptId": "left#1",
+    "nodeId": "left",
+    "nodeType": "compute",
+    "outcome": "ok",
+    "startedAt": "2026-07-04T00:00:00.000Z",
+    "finishedAt": "2026-07-04T00:00:00.000Z",
+    "promptText": null,
+    "rawText": null,
+    "output": {
+      "lane": "left"
+    },
+    "session": null,
+    "agent": null,
+    "trace": {
+      "outputInline": {
+        "lane": "left"
+      }
+    }
+  }
+]

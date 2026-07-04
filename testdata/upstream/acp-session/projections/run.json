@@ -1,0 +1,142 @@
+{
+  "runId": "acp-session",
+  "flowName": "go-compat-acp",
+  "startedAt": "2026-07-04T00:00:00.000Z",
+  "updatedAt": "2026-07-04T00:00:00.000Z",
+  "status": "completed",
+  "input": {
+    "kind": "acp"
+  },
+  "outputs": {
+    "ask": {
+      "ok": true,
+      "source": "acp"
+    },
+    "done": {
+      "ok": true,
+      "source": "acp"
+    }
+  },
+  "results": {
+    "ask": {
+      "attemptId": "ask#1",
+      "nodeId": "ask",
+      "nodeType": "acp",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "durationMs": 3920,
+      "output": {
+        "ok": true,
+        "source": "acp"
+      }
+    },
+    "done": {
+      "attemptId": "done#1",
+      "nodeId": "done",
+      "nodeType": "compute",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "durationMs": 5,
+      "output": {
+        "ok": true,
+        "source": "acp"
+      }
+    }
+  },
+  "steps": [
+    {
+      "attemptId": "ask#1",
+      "nodeId": "ask",
+      "nodeType": "acp",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "promptText": "echo {\"ok\":true,\"source\":\"acp\"}",
+      "rawText": "{\"ok\":true,\"source\":\"acp\"}",
+      "output": {
+        "ok": true,
+        "source": "acp"
+      },
+      "session": {
+        "key": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session::/tmp/acpx-upstream::main",
+        "handle": "main",
+        "bundleId": "main-c49addda",
+        "name": "go-compat-acp-main-c569a9e3-4962939b",
+        "agentName": "mock",
+        "agentCommand": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session",
+        "cwd": "/tmp/acpx-upstream",
+        "acpxRecordId": "a03cd23e-76bc-4df0-8a95-a61050750562",
+        "acpSessionId": "a03cd23e-76bc-4df0-8a95-a61050750562"
+      },
+      "agent": {
+        "agentName": "mock",
+        "agentCommand": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session",
+        "cwd": "/tmp/acpx-upstream"
+      },
+      "trace": {
+        "sessionId": "main-c49addda",
+        "promptArtifact": {
+          "path": "artifacts/sha256-f499d9ae9d56f4fa5fa7a1a2c1f5dd08223dfe31f0ec92a7ee09414d731194c6.txt",
+          "mediaType": "text/plain",
+          "bytes": 31,
+          "sha256": "f499d9ae9d56f4fa5fa7a1a2c1f5dd08223dfe31f0ec92a7ee09414d731194c6"
+        },
+        "rawResponseArtifact": {
+          "path": "artifacts/sha256-5cf6d80c6bb5528e9ff839654eb8870505d665cd3f515f86d2d2527e858cc5f9.txt",
+          "mediaType": "text/plain",
+          "bytes": 26,
+          "sha256": "5cf6d80c6bb5528e9ff839654eb8870505d665cd3f515f86d2d2527e858cc5f9"
+        },
+        "conversation": {
+          "sessionId": "main-c49addda",
+          "messageStart": 0,
+          "messageEnd": 1,
+          "eventStartSeq": 1,
+          "eventEndSeq": 3
+        },
+        "outputInline": {
+          "ok": true,
+          "source": "acp"
+        }
+      }
+    },
+    {
+      "attemptId": "done#1",
+      "nodeId": "done",
+      "nodeType": "compute",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "promptText": null,
+      "rawText": null,
+      "output": {
+        "ok": true,
+        "source": "acp"
+      },
+      "session": null,
+      "agent": null,
+      "trace": {
+        "outputInline": {
+          "ok": true,
+          "source": "acp"
+        }
+      }
+    }
+  ],
+  "sessionBindings": {
+    "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session::/tmp/acpx-upstream::main": {
+      "key": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session::/tmp/acpx-upstream::main",
+      "handle": "main",
+      "bundleId": "main-c49addda",
+      "name": "go-compat-acp-main-c569a9e3-4962939b",
+      "agentName": "mock",
+      "agentCommand": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session",
+      "cwd": "/tmp/acpx-upstream",
+      "acpxRecordId": "a03cd23e-76bc-4df0-8a95-a61050750562",
+      "acpSessionId": "a03cd23e-76bc-4df0-8a95-a61050750562"
+    }
+  },
+  "finishedAt": "2026-07-04T00:00:00.000Z"
+}

@@ -1,0 +1,31 @@
+{
+  "schema": "acpx.flow-definition-snapshot.v1",
+  "name": "go-compat-branch",
+  "startAt": "classify",
+  "nodes": {
+    "classify": {
+      "nodeType": "compute",
+      "hasRun": true
+    },
+    "left": {
+      "nodeType": "compute",
+      "hasRun": true
+    },
+    "right": {
+      "nodeType": "compute",
+      "hasRun": true
+    }
+  },
+  "edges": [
+    {
+      "from": "classify",
+      "switch": {
+        "on": "$.route",
+        "cases": {
+          "left": "left",
+          "right": "right"
+        }
+      }
+    }
+  ]
+}

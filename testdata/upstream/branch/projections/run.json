@@ -1,0 +1,88 @@
+{
+  "runId": "branch",
+  "flowName": "go-compat-branch",
+  "startedAt": "2026-07-04T00:00:00.000Z",
+  "updatedAt": "2026-07-04T00:00:00.000Z",
+  "status": "completed",
+  "input": {
+    "route": "left"
+  },
+  "outputs": {
+    "classify": {
+      "route": "left"
+    },
+    "left": {
+      "lane": "left"
+    }
+  },
+  "results": {
+    "classify": {
+      "attemptId": "classify#1",
+      "nodeId": "classify",
+      "nodeType": "compute",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "durationMs": 30,
+      "output": {
+        "route": "left"
+      }
+    },
+    "left": {
+      "attemptId": "left#1",
+      "nodeId": "left",
+      "nodeType": "compute",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "durationMs": 57,
+      "output": {
+        "lane": "left"
+      }
+    }
+  },
+  "steps": [
+    {
+      "attemptId": "classify#1",
+      "nodeId": "classify",
+      "nodeType": "compute",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "promptText": null,
+      "rawText": null,
+      "output": {
+        "route": "left"
+      },
+      "session": null,
+      "agent": null,
+      "trace": {
+        "outputInline": {
+          "route": "left"
+        }
+      }
+    },
+    {
+      "attemptId": "left#1",
+      "nodeId": "left",
+      "nodeType": "compute",
+      "outcome": "ok",
+      "startedAt": "2026-07-04T00:00:00.000Z",
+      "finishedAt": "2026-07-04T00:00:00.000Z",
+      "promptText": null,
+      "rawText": null,
+      "output": {
+        "lane": "left"
+      },
+      "session": null,
+      "agent": null,
+      "trace": {
+        "outputInline": {
+          "lane": "left"
+        }
+      }
+    }
+  ],
+  "sessionBindings": {},
+  "finishedAt": "2026-07-04T00:00:00.000Z"
+}

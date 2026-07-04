@@ -1,0 +1,70 @@
+[
+  {
+    "attemptId": "shell_step#1",
+    "nodeId": "shell_step",
+    "nodeType": "action",
+    "outcome": "ok",
+    "startedAt": "2026-07-04T00:00:00.000Z",
+    "finishedAt": "2026-07-04T00:00:00.000Z",
+    "promptText": null,
+    "rawText": "{\"ok\":true,\"source\":\"shell\"}",
+    "output": {
+      "ok": true,
+      "source": "shell"
+    },
+    "session": null,
+    "agent": null,
+    "trace": {
+      "action": {
+        "actionType": "shell",
+        "command": "/opt/homebrew/Cellar/node/25.9.0_2/bin/node",
+        "args": [
+          "-e",
+          "process.stdout.write(JSON.stringify({ok:true,source:'shell'}))"
+        ],
+        "cwd": "/tmp/acpx-upstream",
+        "exitCode": 0,
+        "signal": null,
+        "durationMs": 91
+      },
+      "stdoutArtifact": {
+        "path": "artifacts/sha256-3642ef47e31eab2d8d2d504e398496a25e241bf814f3fb4e4a08558032f0a8f2.txt",
+        "mediaType": "text/plain",
+        "bytes": 28,
+        "sha256": "3642ef47e31eab2d8d2d504e398496a25e241bf814f3fb4e4a08558032f0a8f2"
+      },
+      "stderrArtifact": {
+        "path": "artifacts/sha256-e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855.txt",
+        "mediaType": "text/plain",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "outputInline": {
+        "ok": true,
+        "source": "shell"
+      }
+    }
+  },
+  {
+    "attemptId": "done#1",
+    "nodeId": "done",
+    "nodeType": "compute",
+    "outcome": "ok",
+    "startedAt": "2026-07-04T00:00:00.000Z",
+    "finishedAt": "2026-07-04T00:00:00.000Z",
+    "promptText": null,
+    "rawText": null,
+    "output": {
+      "ok": true,
+      "source": "shell"
+    },
+    "session": null,
+    "agent": null,
+    "trace": {
+      "outputInline": {
+        "ok": true,
+        "source": "shell"
+      }
+    }
+  }
+]

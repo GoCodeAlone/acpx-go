@@ -1,0 +1,21 @@
+{
+  "runId": "acp-session",
+  "flowName": "go-compat-acp",
+  "startedAt": "2026-07-04T00:00:00.000Z",
+  "finishedAt": "2026-07-04T00:00:00.000Z",
+  "updatedAt": "2026-07-04T00:00:00.000Z",
+  "status": "completed",
+  "sessionBindings": {
+    "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session::/tmp/acpx-upstream::main": {
+      "key": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session::/tmp/acpx-upstream::main",
+      "handle": "main",
+      "bundleId": "main-c49addda",
+      "name": "go-compat-acp-main-c569a9e3-4962939b",
+      "agentName": "mock",
+      "agentCommand": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session",
+      "cwd": "/tmp/acpx-upstream",
+      "acpxRecordId": "a03cd23e-76bc-4df0-8a95-a61050750562",
+      "acpSessionId": "a03cd23e-76bc-4df0-8a95-a61050750562"
+    }
+  }
+}
