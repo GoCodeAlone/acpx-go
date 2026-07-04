@@ -1,6 +1,7 @@
 package flowjson
 
 import (
+	"encoding/json"
 	"fmt"
 	"path/filepath"
 	"sort"
@@ -125,12 +126,17 @@ func (def Definition) ToSnapshot() (acpx.FlowSnapshot, error) {
 		}
 		nodes[node.ID] = snapshot
 	}
+	permissions, err := snapshotPermissions(def)
+	if err != nil {
+		return acpx.FlowSnapshot{}, err
+	}
 	return acpx.FlowSnapshot{
-		Schema:  acpx.SchemaFlowDefinitionSnapshotV1,
-		Name:    firstNonEmpty(def.Name, "flow"),
-		StartAt: def.StartAt,
-		Nodes:   nodes,
-		Edges:   snapshotEdges(def.Edges),
+		Schema:      acpx.SchemaFlowDefinitionSnapshotV1,
+		Name:        firstNonEmpty(def.Name, "flow"),
+		Permissions: permissions,
+		StartAt:     def.StartAt,
+		Nodes:       nodes,
+		Edges:       snapshotEdges(def.Edges),
 	}, nil
 }
 
@@ -251,6 +257,26 @@ func snapshotEdges(edges []Edge) []acpx.FlowEdge {
 	return out
 }
 
+func snapshotPermissions(def Definition) ([]byte, error) {
+	nodePermissions := make(map[string][]string)
+	for _, node := range def.Nodes {
+		if len(node.Requires) > 0 {
+			nodePermissions[node.ID] = append([]string(nil), node.Requires...)
+		}
+	}
+	if len(def.Requires) == 0 && len(nodePermissions) == 0 {
+		return nil, nil
+	}
+	payload := struct {
+		Requires []string            `json:"requires,omitempty"`
+		Nodes    map[string][]string `json:"nodes,omitempty"`
+	}{
+		Requires: append([]string(nil), def.Requires...),
+		Nodes:    nodePermissions,
+	}
+	return json.Marshal(payload)
+}
+
 func hasCycle(node string, graph map[string][]string, visiting, visited map[string]bool) bool {
 	if visiting[node] {
 		return true
@@ -286,16 +312,14 @@ func reachableNodes(start string, graph map[string][]string) map[string]bool {
 }
 
 func safeIdentifier(id string) bool {
-	id = strings.TrimSpace(id)
-	if id == "" || id == "." || id == ".." {
+	if id == "" || strings.TrimSpace(id) != id || id == "." || id == ".." {
 		return false
 	}
 	return id == filepath.Base(id) && !strings.ContainsAny(id, `/\`)
 }
 
 func safePermission(value string) bool {
-	value = strings.TrimSpace(value)
-	if value == "" {
+	if value == "" || strings.TrimSpace(value) != value {
 		return false
 	}
 	for _, r := range value {

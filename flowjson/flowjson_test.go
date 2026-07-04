@@ -11,9 +11,10 @@ func TestDefinitionValidateAndSnapshot(t *testing.T) {
 	def := Definition{
 		FormatVersion: FormatVersion,
 		Name:          "media",
+		Requires:      []string{"workspace.read"},
 		StartAt:       "fetch",
 		Nodes: []Node{
-			{ID: "fetch", Type: NodeTypeAction, Command: "fetch-media"},
+			{ID: "fetch", Type: NodeTypeAction, Command: "fetch-media", Requires: []string{"shell.exec"}},
 			{ID: "summarize", Type: NodeTypeACP, Prompt: "summarize", Session: "main", Agent: "codex", Cwd: "work"},
 			{ID: "package", Type: NodeTypeCompute, Value: json.RawMessage(`{"ok":true}`)},
 		},
@@ -41,6 +42,19 @@ func TestDefinitionValidateAndSnapshot(t *testing.T) {
 	}
 	if !snapshot.Nodes["fetch"].HasExec || snapshot.Nodes["fetch"].ActionExecution != "runtime" {
 		t.Fatalf("action snapshot = %#v", snapshot.Nodes["fetch"])
+	}
+	var permissions struct {
+		Requires []string            `json:"requires"`
+		Nodes    map[string][]string `json:"nodes"`
+	}
+	if err := json.Unmarshal(snapshot.Permissions, &permissions); err != nil {
+		t.Fatalf("snapshot permissions: %v", err)
+	}
+	if got, want := strings.Join(permissions.Requires, ","), "workspace.read"; got != want {
+		t.Fatalf("snapshot requires = %q, want %q", got, want)
+	}
+	if got, want := strings.Join(permissions.Nodes["fetch"], ","), "shell.exec"; got != want {
+		t.Fatalf("snapshot node permissions = %q, want %q", got, want)
 	}
 }
 
@@ -116,6 +130,16 @@ func TestDefinitionRejectsInvalidGraphs(t *testing.T) {
 		{
 			name: "unsafe permission",
 			def:  Definition{FormatVersion: FormatVersion, Requires: []string{"shell;rm"}, StartAt: "a", Nodes: []Node{{ID: "a", Type: NodeTypeCompute, Value: json.RawMessage(`{}`)}}},
+			want: "unsafe permission",
+		},
+		{
+			name: "identifier surrounding whitespace",
+			def:  Definition{FormatVersion: FormatVersion, StartAt: " a ", Nodes: []Node{{ID: " a ", Type: NodeTypeCompute, Value: json.RawMessage(`{}`)}}},
+			want: "unsafe node id",
+		},
+		{
+			name: "permission surrounding whitespace",
+			def:  Definition{FormatVersion: FormatVersion, Requires: []string{" shell.exec "}, StartAt: "a", Nodes: []Node{{ID: "a", Type: NodeTypeCompute, Value: json.RawMessage(`{}`)}}},
 			want: "unsafe permission",
 		},
 	}
