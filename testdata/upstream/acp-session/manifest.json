@@ -1,0 +1,27 @@
+{
+  "schema": "acpx.flow-run-bundle.v1",
+  "runId": "acp-session",
+  "flowName": "go-compat-acp",
+  "startedAt": "2026-07-04T00:00:00.000Z",
+  "finishedAt": "2026-07-04T00:00:00.000Z",
+  "status": "completed",
+  "traceSchema": "acpx.flow-trace-event.v1",
+  "paths": {
+    "flow": "flow.json",
+    "trace": "trace.ndjson",
+    "runProjection": "projections/run.json",
+    "liveProjection": "projections/live.json",
+    "stepsProjection": "projections/steps.json",
+    "sessionsDir": "sessions",
+    "artifactsDir": "artifacts"
+  },
+  "sessions": [
+    {
+      "id": "main-c49addda",
+      "handle": "main",
+      "bindingPath": "sessions/main-c49addda/binding.json",
+      "recordPath": "sessions/main-c49addda/record.json",
+      "eventsPath": "sessions/main-c49addda/events.ndjson"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "acpx.flow-definition-snapshot.v1",
+  "name": "go-compat-acp",
+  "startAt": "ask",
+  "nodes": {
+    "ask": {
+      "nodeType": "acp",
+      "session": {},
+      "cwd": {
+        "mode": "default"
+      },
+      "hasPrompt": true,
+      "hasParse": true
+    },
+    "done": {
+      "nodeType": "compute",
+      "hasRun": true
+    }
+  },
+  "edges": [
+    {
+      "from": "ask",
+      "to": "done"
+    }
+  ]
+}

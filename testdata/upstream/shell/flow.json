@@ -1,0 +1,24 @@
+{
+  "schema": "acpx.flow-definition-snapshot.v1",
+  "name": "go-compat-shell",
+  "startAt": "shell_step",
+  "nodes": {
+    "shell_step": {
+      "nodeType": "action",
+      "actionExecution": "shell",
+      "hasRun": false,
+      "hasExec": true,
+      "hasParse": true
+    },
+    "done": {
+      "nodeType": "compute",
+      "hasRun": true
+    }
+  },
+  "edges": [
+    {
+      "from": "shell_step",
+      "to": "done"
+    }
+  ]
+}

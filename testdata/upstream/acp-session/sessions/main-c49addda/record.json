@@ -1,0 +1,60 @@
+{
+  "schema": "acpx.session.v1",
+  "acpxRecordId": "a03cd23e-76bc-4df0-8a95-a61050750562",
+  "acpSessionId": "a03cd23e-76bc-4df0-8a95-a61050750562",
+  "agentCommand": "pnpm --dir \"/tmp/acpx-upstream\" exec tsx test/mock-agent.ts --supports-load-session",
+  "cwd": "/tmp/acpx-upstream",
+  "name": "go-compat-acp-main-c569a9e3-4962939b",
+  "createdAt": "2026-07-04T00:00:00.000Z",
+  "lastUsedAt": "2026-07-04T00:00:00.000Z",
+  "lastSeq": 3,
+  "lastRequestId": "2",
+  "eventLog": {
+    "active_path": "sessions/main-c49addda/events.ndjson",
+    "segment_count": 1,
+    "max_segment_bytes": 67108864,
+    "max_segments": 1,
+    "last_write_at": "2026-07-04T00:00:00.000Z",
+    "last_write_error": null
+  },
+  "closed": false,
+  "pid": 44090,
+  "agentStartedAt": "2026-07-04T00:00:00.000Z",
+  "lastPromptAt": "2026-07-04T00:00:00.000Z",
+  "protocolVersion": 1,
+  "agentCapabilities": {
+    "loadSession": true,
+    "promptCapabilities": {
+      "image": true,
+      "audio": true,
+      "embeddedContext": true
+    }
+  },
+  "title": null,
+  "messages": [
+    {
+      "User": {
+        "id": "852fc13a-2e47-44a8-ad46-42f37beb4b37",
+        "content": [
+          {
+            "Text": "echo {\"ok\":true,\"source\":\"acp\"}"
+          }
+        ]
+      }
+    },
+    {
+      "Agent": {
+        "content": [
+          {
+            "Text": "{\"ok\":true,\"source\":\"acp\"}"
+          }
+        ],
+        "tool_results": {}
+      }
+    }
+  ],
+  "updated_at": "2026-07-04T00:00:00.000Z",
+  "cumulative_token_usage": {},
+  "request_token_usage": {},
+  "acpx": {}
+}
